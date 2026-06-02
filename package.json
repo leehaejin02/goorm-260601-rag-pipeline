@@ -2,7 +2,6 @@
   "name": "rag-pipeline-explorer",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "description": "RAG pipeline visualization app for beginners",
   "scripts": {
     "dev": "concurrently \"npm run dev:api\" \"npm run dev:client\"",

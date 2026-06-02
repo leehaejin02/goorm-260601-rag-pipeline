@@ -71,6 +71,21 @@ React **stale state** 문제였습니다. `runAll`이 6단계를 한 번에 연�
 chunkResult → embedTexts → vectorRecords → searchVectors → generateAnswer
 ```
 
+### Vercel 배포 시 `/api/embed` 500 — FUNCTION_INVOCATION_FAILED (2025-06-01)
+
+**증상**
+
+Vercel 배포 URL([goorm-260601-rag-pipeline.vercel.app](https://goorm-260601-rag-pipeline.vercel.app/))에서 3단계(임베딩) 실행 시 `500` / `FUNCTION_INVOCATION_FAILED` 발생.
+
+**원인**
+
+`package.json`의 `"type": "module"` 설정 때문에 Vercel Serverless Functions가 ESM/CJS 충돌로 **함수 시작 단계에서 크래시**했습니다. OpenRouter API 오류가 아니라 런타임 모듈 로딩 실패였습니다.
+
+**수정**
+
+- `package.json`에서 `"type": "module"` 제거 (형제 프로젝트 `data-explorer-ai`와 동일 패턴)
+- `api/embed.ts`, `api/chat.ts`에 최상위 `try/catch` 추가
+
 ---
 
 ## 빠른 시작
